@@ -1,0 +1,145 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product sold on BazaarKart (read-only to clients, managed server-side).",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "brand": { "type": "string", "maxLength": 60 },
+        "category": { "type": "string", "maxLength": 50 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "price": { "type": "number" },
+        "mrp": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "rating": { "type": "number" },
+        "ratingCount": { "type": "number" },
+        "stock": { "type": "number" },
+        "image": { "type": "string", "maxLength": 300 },
+        "highlights": { "type": "array" },
+        "variants": { "type": "array" },
+        "seller": { "type": "string", "maxLength": 80 },
+        "deliveryDays": { "type": "number" },
+        "isFlashDeal": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "assured": { "type": "boolean" },
+        "badge": { "type": "string", "maxLength": 40 },
+        "specs": { "type": "object" },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["title", "brand", "category", "description", "price", "mrp", "stock", "image"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Public customer product review authored by an authenticated shopper.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "integer" },
+        "title": { "type": "string", "maxLength": 120 },
+        "comment": { "type": "string", "maxLength": 1000 },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 24 },
+        "createdAtTimestamp": { "type": "string", "description": "Server timestamp" }
+      },
+      "required": ["productId", "ownerId", "authorName", "rating", "title", "comment", "verified", "createdAt", "createdAtTimestamp"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Private shopping cart line item owned by a single user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "variant": { "type": "string", "maxLength": 80 },
+        "quantity": { "type": "integer" },
+        "addedAt": { "type": "string", "maxLength": 24 },
+        "updatedAt": { "type": "string", "maxLength": 24 }
+      },
+      "required": ["ownerId", "productId", "variant", "quantity", "addedAt", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Private saved wishlist product owned by a single user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "addedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["ownerId", "productId", "addedAt"]
+    },
+    "Address": {
+      "title": "Address",
+      "description": "Private saved shipping address owned by a single user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 15, "pattern": "^[0-9+ -]{10,15}$" },
+        "pincode": { "type": "string", "maxLength": 6, "pattern": "^[0-9]{6}$" },
+        "line1": { "type": "string", "maxLength": 180 },
+        "line2": { "type": "string", "maxLength": 180 },
+        "city": { "type": "string", "maxLength": 60 },
+        "state": { "type": "string", "maxLength": 60 },
+        "label": { "type": "string", "maxLength": 20 },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["ownerId", "fullName", "phone", "pincode", "line1", "city", "state", "label", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order created and updated strictly server-side via verified API.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "maxLength": 30 },
+        "items": { "type": "array" },
+        "shippingAddress": { "type": "object" },
+        "paymentMethod": { "type": "string", "maxLength": 40 },
+        "couponCode": { "type": "string", "maxLength": 30 },
+        "mrpTotal": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "productDiscount": { "type": "number" },
+        "couponDiscount": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "total": { "type": "number" },
+        "totalSavings": { "type": "number" },
+        "estimatedDelivery": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["ownerId", "orderNumber", "status", "items", "shippingAddress", "paymentMethod", "total", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Public product catalog managed by server"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Public product reviews managed by their authors"
+    },
+    "/carts/{cartItemId}": {
+      "schema": "CartItem",
+      "description": "Private user shopping cart items"
+    },
+    "/wishlists/{wishlistId}": {
+      "schema": "WishlistItem",
+      "description": "Private user wishlist items"
+    },
+    "/addresses/{addressId}": {
+      "schema": "Address",
+      "description": "Private user delivery addresses"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Private user orders written strictly server-side"
+    }
+  }
+}
